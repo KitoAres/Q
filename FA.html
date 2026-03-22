@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head> 
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi querida Francin 🌼</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            background: linear-gradient(135deg, #fffde7, #fff9c4);
+            font-family: 'Poppins', sans-serif;
+            text-align: center;
+            overflow: hidden; 
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #5d4037;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            color: #f57f17;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        
+        .nombre-secreto {
+            cursor: pointer;
+            position: relative;
+        }
+
+        .mensaje-contenedor {
+            max-width: 600px;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(245, 127, 23, 0.15);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            z-index: 10;
+            margin: 0 20px;
+        }
+
+        p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-top: 0;
+        }
+
+        .firma {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            margin-top: 15px;
+            color: #f57f17;
+        }
+
+        .flor-central {
+            font-size: 5rem;
+            animation: latido 2s infinite ease-in-out;
+            z-index: 10;
+            cursor: pointer;
+            margin-bottom: 20px;
+            user-select: none;
+        }
+
+        @keyframes latido {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+
+        .flor-cae {
+            position: absolute;
+            top: -10%;
+            font-size: 1.5rem;
+            animation: caer linear infinite;
+            z-index: 1;
+            opacity: 0.8;
+            user-select: none;
+        }
+
+        @keyframes caer {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        
+        .modal-oculto {
+            visibility: hidden;
+            opacity: 0;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.75);
+            backdrop-filter: blur(5px);
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: visibility 0s, opacity 0.5s ease-in-out;
+        }
+
+        .modal-visible {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .modal-contenido {
+            background: #fffdf5;
+            padding: 40px;
+            border-radius: 15px;
+            max-width: 700px;
+            width: 85%;
+            max-height: 80vh;
+            overflow-y: auto;
+            text-align: left;
+            position: relative;
+            box-shadow: 0 0 30px rgba(245, 127, 23, 0.4);
+            border: 2px solid #ffecb3;
+        }
+
+        .modal-contenido h2 {
+            font-family: 'Dancing Script', cursive;
+            color: #d84315;
+            text-align: center;
+            font-size: 2.5rem;
+            margin-top: 0;
+        }
+
+        .modal-contenido p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            color: #4e342e;
+        }
+
+        .cerrar {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #8d6e63;
+            transition: color 0.3s;
+        }
+
+        .cerrar:hover {
+            color: #d84315;
+        }
+        
+        
+        .modal-contenido::-webkit-scrollbar {
+            width: 8px;
+        }
+        .modal-contenido::-webkit-scrollbar-thumb {
+            background: #ffcc80; 
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="flor-central" onclick="crearExplosionDeFlores()">🌻</div>
+
+    <div class="mensaje-contenedor">
+        <h1>Para mi querida <span class="nombre-secreto" ondblclick="mostrarCarta()" title="Shhh...">Francin</span></h1>
+        
+        <p>
+            Hoy dicen que se regalan flores amarillas... No sé por qué la verdad, pero no me quedo atrás<br> 
+            y aunque estas sean digitales, cada una de ellas están programadas para recordarte que me encantas, te quiero y me fascinas en todo momento. 
+        </p>
+        
+        <div class="firma">— Franco 🌼</div>
+    </div>
+
+    <div id="carta-secreta" class="modal-oculto">
+        <div class="modal-contenido">
+            <span class="cerrar" onclick="cerrarCarta()">&times;</span>
+            <h2>La Relatividad de Estar Contigo</h2>
+            <p>Cada vez que te escucho, te veo o te siento, entro en un estado de fluidez absoluta donde la concentración se vuelve irrelevante. No representas una carga cognitiva para mi cerebro, sino su liberación inmediata.</p>
+            
+            <p>Estar contigo es una experiencia erótica en su forma más pura. Alejada del simple contacto físico, es un estímulo que satura los cinco sentidos, enlazando cada fracción de segundo a un rasgo exacto de tu esencia. Podría decirte que la noche está estrellada, pero ¿qué sentido tiene mirar al cielo si el universo entero ocurre cuando estoy frente a ti?</p>
+            
+            <p>Déjame ser adicto a tu frecuencia. Acércate. Permite que mi mundo te consuma y te arrastre a coordenadas donde no le doy acceso a nadie más.</p>
+            
+            <p>Deja que mi mente te encripte como el pensamiento intrusivo más hermoso... y, sin duda, el más suicida. Porque tengo la certeza de que cruzaría un puente dinamitado, a ciegas, si eres tú quien me toma de la mano para guiarme.</p>
+            
+            <p>Ámame con una arquitectura que aún no se haya inventado. Ámame desde esa frecuencia onírica donde la materia deja de importar y solo sobrevive lo intangible, lo esencial.</p>
+            
+            <p>Tal vez algún día la ciencia logre formular la ecuación que resuelva la relatividad, pero hasta entonces, yo tengo mi propia prueba: cada minuto a tu lado es la demostración empírica de que el tiempo, cuando me miras, simplemente deja de existir.</p>
+        </div>
+    </div>
+
+    <script>
+        function crearFlor() {
+            const flor = document.createElement('div');
+            flor.classList.add('flor-cae');
+            
+            flor.innerHTML = Math.random() > 0.5 ? '🌼' : '🌻';
+            flor.style.left = Math.random() * 100 + 'vw';
+            flor.style.animationDuration = Math.random() * 3 + 3 + 's'; 
+            flor.style.fontSize = Math.random() * 1.5 + 1 + 'rem';
+            
+            document.body.appendChild(flor);
+
+            setTimeout(() => {
+                flor.remove();
+            }, 6000);
+        }
+
+        setInterval(crearFlor, 400);
+
+        function crearExplosionDeFlores() {
+            for(let i = 0; i < 15; i++) {
+                setTimeout(crearFlor, i * 100);
+            }
+        }
+
+        // --- Nota... si me da.. no se we... junte varios de los codigos que una vez le hice, y salio esto, que esta bonito, no me quejo. Es que la amo mucho. ---
+        function mostrarCarta() {
+            document.getElementById('carta-secreta').classList.add('modal-visible');
+            document.getElementById('carta-secreta').classList.remove('modal-oculto');
+        }
+
+        function cerrarCarta() {
+            document.getElementById('carta-secreta').classList.add('modal-oculto');
+            document.getElementById('carta-secreta').classList.remove('modal-visible');
+        }
+    </script>
+
+</body>
+</html>
